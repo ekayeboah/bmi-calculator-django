@@ -1,0 +1,25 @@
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# VS Code settings
+.vscode/
+
+# Django database & logs
+db.sqlite3
+*.log
+
+# Static / media (if collected/generated)
+staticfiles/
+media/
+
+# OS files
+.DS_Store
+Thumbs.db

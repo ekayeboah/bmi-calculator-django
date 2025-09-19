@@ -1,0 +1,142 @@
+/* calculator/static/calculator/styles.css */
+
+/* Reset & base */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+/* Body centers container vertically/horizontally */
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f6fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Container: */
+.container {
+  width: 80%;
+  max-width: 480px;         
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Course info: same style as h1 but slightly bigger */
+.course-info {
+  text-align: center;
+  color: #0366d6;
+  font-size: 2.0em;    
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+/* Main heading slightly smaller than course-info */
+h1 {
+  text-align: center;
+  color: #0366d6;
+  font-size: 1.8em;
+  margin: 0 0 12px 0;
+}
+
+/* Form groups and inputs resized proportionally */
+.form-group { margin-bottom: 12px; }
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+input[type="number"] {
+  width: 100%;
+  padding: 9px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95em;
+}
+
+/* Unit toggles: radio with centered labels beneath */
+.unit-toggle {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 14px;
+}
+
+/* radio group stacks the radio above the label centered */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95em;
+}
+
+/* make radios a bit larger for touch devices */
+.radio-group input[type="radio"] {
+  width: 18px;
+  height: 18px;
+}
+
+/* Buttons placed closer horizontally */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 12px; 
+  margin-top: 6px;
+}
+
+/* Buttons resized to fit reduced container */
+button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #0366d6;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.95em;
+  transition: opacity 0.2s ease;
+}
+
+/* Reset button with different color */
+#resetBtn {
+  background-color: #dc3545; /* red-ish */
+}
+
+/* Hover small effect */
+button:hover { opacity: 0.95; }
+
+/* Result & error styling */
+.result, .error {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1em;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+/* category color cues */
+.result.underweight { background: #fff4e6; color: #b56b00; }
+.result.normal { background: #e8ffea; color: #006600; }
+.result.overweight { background: #fff7d9; color: #805500; }
+.result.obese { background: #ffecec; color: #b30000; }
+
+.error { background: #ffd6d6; color: #b30000; }
+.hidden { display: none; }
+
+/* info section smaller */
+.info { margin-top: 16px; font-size: 0.9em; color: #333; }
+
+/* fade-in */
+@keyframes fadeIn { from {opacity: 0} to {opacity: 1} }
+
+/* Responsive tweaks for tiny screens */
+@media (max-width: 420px) {
+  .container { width: 92%; padding: 14px; }
+  .course-info { font-size: 1.9em; }
+  h1 { font-size: 1.4em; }
+  input, button { font-size: 0.9em; padding: 8px; }
+  .button-group { gap: 8px; flex-wrap: wrap; }
+}

@@ -1,0 +1,74 @@
+{# calculator/templates/calculator/index.html #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BMI Calculator</title>
+  <!-- load CSS from static -->
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'calculator/styles.css' %}">
+</head>
+<body>
+  <div class="container">
+    <!-- Course info styled like h1 but slightly bigger -->
+    <!--<p class="course-info">IT L300 - WEEKEND</p>-->
+
+    <!-- Main heading -->
+    <h1>BMI Calculator</h1>
+
+    <!-- BMI form -->
+    <form id="bmiForm" method="post" novalidate>
+      {% csrf_token %}
+      <!-- Unit selection (labels centered under radios) -->
+      <div class="unit-toggle" role="radiogroup" aria-label="Select units">
+        <div class="radio-group">
+          <input type="radio" id="metric" name="unit" value="metric" checked>
+          <label for="metric">Metric</label>
+        </div>
+        <div class="radio-group">
+          <input type="radio" id="imperial" name="unit" value="imperial">
+          <label for="imperial">Imperial</label>
+        </div>
+      </div>
+
+      <!-- Height input -->
+      <div class="form-group">
+        <label for="height">Height</label>
+        <input type="number" id="height" placeholder="Enter height in cm" inputmode="decimal" step="any" required>
+      </div>
+
+      <!-- Weight input -->
+      <div class="form-group">
+        <label for="weight">Weight</label>
+        <input type="number" id="weight" placeholder="Enter weight in kg" inputmode="decimal" step="any" required>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-group">
+        <button type="button" id="calculateBtn">Calculate</button>
+        <button type="reset" id="resetBtn">Reset</button>
+      </div>
+    </form>
+
+    <!-- Result & error displays -->
+    <div id="result" class="result hidden" role="status" aria-live="polite"></div>
+    <div id="error" class="error hidden" role="alert"></div>
+
+    <!-- Info section -->
+    <section class="info" aria-label="BMI information">
+      <h2>About BMI</h2>
+      <p>The Body Mass Index (BMI) is a measure of body fat based on height and weight. Categories:</p>
+      <ul>
+        <li>Underweight: BMI &lt; 18.5</li>
+        <li>Normal: 18.5 ≤ BMI &lt; 25</li>
+        <li>Overweight: 25 ≤ BMI &lt; 30</li>
+        <li>Obese: BMI ≥ 30</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- load JS from static -->
+  <script src="{% static 'calculator/script.js' %}"></script>
+</body>
+</html>
